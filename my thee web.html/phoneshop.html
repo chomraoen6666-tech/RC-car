@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background:#466fa6;
+     
+      font-family: Arial, sans-serif;
+        }
+        .hero{
+             background:#fff;
+            color:rgb(18, 55, 107);
+            padding:100px 0;
+        }
+
+        .product-card{
+            transition:.3s;
+        }
+
+        .product-card:hover{
+            transform:translateY(-5px);
+        }
+        .nav-link:hover{
+            background-color: orange;
+            color: white;
+            border-radius: 10px;
+        }
+
+    .feature-section{
+      padding:60px 20px;
+    }
+
+    .feature-box{
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .feature-box i{
+      font-size:28px;
+      margin-bottom:15px;
+      display:inline-block;
+      padding:15px;
+      border-radius:50%;
+    }
+
+    .shipping i{
+      color:#4e73ff;
+      background:#eef3ff;
+    }
+
+    .payment i{
+      color:#c25cff;
+      background:#f7ebff;
+    }
+
+    .support i{
+      color:#ff5c8a;
+      background:#ffeaf1;
+    }
+
+    .quality i{
+      color:#52c41a;
+      background:#eefbe7;
+    }
+
+    .feature-box h5{
+      font-weight:600;
+      margin-bottom:8px;
+    }
+
+    .feature-box p{
+      color:#999;
+      font-size:14px;
+      margin:0;
+    }
+
+    .feature-box:hover{
+      transform:translateY(-5px);
+    }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="#" style="color: black; font-family:'Times New Roman', Times, serif;font-size: 25px;">TechStore</a>
+
+            <button class="navbar-toggler"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+           <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#" style="color: #13b1ea;">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" style="color: #13b1ea;">Products</a>
+        </li>
+      </ul>
+                <form class="d-flex me-5 align-items-center gap-3" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">🔍</button>
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-bag-check" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M10.854 8.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708 0"/>
+  <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/>
+</svg>
+      </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero text-center">
+        <div class="container d-flex mt-1">
+    <div class="card-body">
+        <h2 style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-size:60px; color: deeppink; margin-top:60px;">Discover the Latest in <br> Technology</h2>
+        <p style="font-size: 20px; font-family: 'Times New Roman', Times, serif;">Explore our curated collection of cutting-edge gadgets, innovative devices, and <br> premium tech accessories.</p>
+    </div>
+    <div>
+        <img src="https://i.pinimg.com/736x/5b/d0/da/5bd0dabc6c55581d49d96453a06c87c9.jpg" alt="Techstore" class="container-fluid h-100 w-75 rounded-5 align-items-lefts">
+    </div>
+          
+        </div>
+    </section>
+   
+    <section class="container py-5">
+        <h2 class="text-center mb-4">Featured Products</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card product-card">
+                    <img src="https://i.pinimg.com/736x/a4/e7/c4/a4e7c4d9fb857efdb3b3fdd981392ec6.jpg" class="card-img-top">
+                    <div class="card-body">
+                        <h5>Laptop Pro</h5>
+                        <p style="font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-size: 20px;">$999</p>
+                        <p>High-performance laptop with stunning display and all-day battery life. Perfect for professionals and creators</p>
+                        <button class="btn btn-dark gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart-check" viewBox="0 0 16 16">
+  <path d="M11.354 6.354a.5.5 0 0 0-.708-.708L8 8.293 6.854 7.146a.5.5 0 1 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0z"/>
+  <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1zm3.915 10L3.102 4h10.796l-1.313 7zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0m7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
+</svg>
+                            Add to Cart
+                           
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card product-card">
+                    <img src="https://i.pinimg.com/736x/40/17/52/401752ed54ed762cfaccf66afab01cda.jpg" class="card-img-top">
+                    <div class="card-body">
+                        <h5>Smart Phone</h5>
+                        <p style="font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-size: 20px;">$699</p>
+                        <p>Latest flagship smartphone with advanced camera system, powerful processor, and stunning OLED display.</p>
+                        <button class="btn btn-dark gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart-check" viewBox="0 0 16 16">
+  <path d="M11.354 6.354a.5.5 0 0 0-.708-.708L8 8.293 6.854 7.146a.5.5 0 1 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0z"/>
+  <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1zm3.915 10L3.102 4h10.796l-1.313 7zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0m7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
+</svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card product-card">
+                    <img src="https://i.pinimg.com/736x/4d/64/3b/4d643bce9d5c6d77d9c2149967864a11.jpg" class="card-img-top">
+                    <div class="card-body">
+                        <h5>Wireless Headphone</h5>
+                         <p style="font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-size: 20px;">$199</p>
+                        <p>Noise-cancelling wireless headphones with premium sound quality and comfortable design for extended use.</p>
+                       
+                        <button class="btn btn-dark gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart-check" viewBox="0 0 16 16">
+  <path d="M11.354 6.354a.5.5 0 0 0-.708-.708L8 8.293 6.854 7.146a.5.5 0 1 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0z"/>
+  <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1zm3.915 10L3.102 4h10.796l-1.313 7zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0m7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
+</svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+     <section class="feature-section">
+  <div class="container">
+    <div class="row text-center g-4">
+
+      <!-- Free Shipping -->
+      <div class="col-md-3 col-6">
+        <div class="feature-box shipping">
+          <i class="bi bi-truck"></i>
+          <h5>Free Shipping</h5>
+          <p>On orders over $50</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="feature-box payment">
+          <i class="bi bi-shield-check"></i>
+          <h5>Secure Payment</h5>
+          <p>100% secure transactions</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="feature-box support">
+          <i class="bi bi-headset"></i>
+          <h5>24/7 Support</h5>
+          <p>Dedicated customer service</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="feature-box quality">
+          <i class="bi bi-award"></i>
+          <h5>Top Quality</h5>
+          <p>Premium products only</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+    <footer class="bg-dark text-white text-center p-3">
+        © 2026 TechStore. All Rights Reserved.
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

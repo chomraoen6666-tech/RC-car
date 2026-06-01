@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Big Phone Shop Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+
+    header {
+      background: #222;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #444;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: rgb(252, 245, 245);
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .banner {
+      background: url("https://via.placeholder.com/1200x300") center/cover;
+      color: rgb(152, 111, 35);
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .banner h2 {
+      font-size: 36px;
+      margin: 0;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background: rgb(239, 237, 237);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .product h3 {
+      margin: 10px 0 5px;
+    }
+
+    .product p {
+      color: green;
+      font-weight: bold;
+    }
+
+    button {
+      background: green;
+      color: rgb(229, 214, 214);
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: darkgreen;
+    }
+
+    .about, .contact {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 30px;
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📱 ចំរើន Phone Shop</h1>
+  <p>Your Best Smartphone Store</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#products">Products</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="banner" id="home">
+  <h2>Welcome to Our Phone Shop</h2>
+  <p>Find the best smartphones at the best prices!</p>
+</section>
+
+<div class="container">
+
+  <h2 class="section-title" id="products">Our Products</h2>
+  <div class="products">
+
+    <div class="product">
+      <img src="https://wefix.co.za/cdn/shop/files/iphone-14_purple_1_2.png?v=1722949372" alt="iPhone">
+      <h3>iPhone 14</h3>
+      <p>$999</p>
+      <button onclick="buy('iPhone 14')">Buy Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://cdn.beebom.com/mobile/samsung-galaxy-s24-ultra/samsung-galaxy-s24-ultra-front-back-5.png" alt="Samsung">
+      <h3>Samsung Galaxy S23</h3>
+      <p>$899</p>
+      <button onclick="buy('Samsung Galaxy S23')">Buy Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://www.oppo.com/content/dam/oppo_com/common/mkt/v2-2/reno15-series-en/navigation/reno15/440-white.png" alt="Oppo">
+      <h3>Oppo Reno</h3>
+      <p>$499</p>
+      <button onclick="buy('Oppo Reno')">Buy Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://i01.appmifile.com/v1/MI_18455B3E4DA706226CF7535A58E875F0267/pms_1679574037.40791067.png" alt="Xiaomi">
+      <h3>Xiaomi Redmi Note</h3>
+      <p>$399</p>
+      <button onclick="buy('Xiaomi Redmi Note')">Buy Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://techcart.com.au/wp-content/uploads/2023/02/69045-Vivo-V25-V2202-256GB8GB-Sunrise-Gold.png" alt="Vivo">
+      <h3>Vivo V25</h3>
+      <p>$450</p>
+      <button onclick="buy('Vivo V25')">Buy Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://connecteddevices.co.za/cdn/shop/files/realme_c55_negro_01_l_700x700.jpg?v=1689762585" alt="Realme">
+      <h3>Realme C55</h3>
+      <p>$299</p>
+      <button onclick="buy('Realme C55')">Buy Now</button>
+    </div>
+
+  </div>
+
+  <div class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+     ហាង<i>My Big Phone Shop </i>ជាហាងលក់ទូរស័ព្ទដែលនាំមកនូវស្មាតហ្វូនទំនើបចុងក្រោយពីម៉ាកល្បីៗ។
+យើងធានាគុណភាពខ្ពស់ តម្លៃសមរម្យ និងសេវាកម្មអតិថិជនដ៏ល្អឥតខ្ចោះ ដើម្បីបំពេញតម្រូវការរបស់អ្នក។
+    </p>
+  </div>
+
+  <div class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>📍 Address: <a href=""></a></p>
+    <p>📞 Phone: 0976510519</p>
+    <p>📧
+     Email:   <a href="chomraoen6666@gmail.com">chomraoen6666@gmail.com</a> </p>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 My Big Phone Shop. All rights reserved.</p>
+</footer>
+
+<script>
+  function buy(phoneName) {
+    alert("Thank you for choosing " + phoneName + "!");
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ESP32 RC Car</title>
+
+  <style>
+
+    body{
+      margin:0;
+      font-family:Arial;
+      background:#0f172a;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      color:white;
+    }
+
+    .container{
+      width:350px;
+      background:#1e293b;
+      padding:25px;
+      border-radius:30px;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+      text-align:center;
+    }
+
+    h1{
+      margin-bottom:25px;
+    }
+
+    .camera{
+      width:100%;
+      height:200px;
+      background:black;
+      border-radius:20px;
+      overflow:hidden;
+      margin-bottom:25px;
+    }
+
+    iframe{
+      width:100%;
+      height:100%;
+      border:none;
+    }
+
+    .controls{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:15px;
+    }
+
+    button{
+      height:85px;
+      border:none;
+      border-radius:20px;
+      font-size:32px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    button:active{
+      transform:scale(0.92);
+    }
+
+    .forward{
+      background:#22c55e;
+      color:white;
+    }
+
+    .left,.right{
+      background:#3b82f6;
+      color:white;
+    }
+
+    .backward{
+      background:#eab308;
+      color:black;
+    }
+
+    .stop{
+      background:#ef4444;
+      color:white;
+      border-radius:50%;
+      font-size:18px;
+    }
+
+    .status{
+      margin-top:25px;
+      color:#22c55e;
+      font-weight:bold;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>RC Car Controller</h1>
+
+  <!-- Camera -->
+  <div class="camera">
+
+    <iframe
+      src="http://192.168.4.1:81/stream">
+    </iframe>
+
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+
+    <div></div>
+
+    <button
+      class="forward"
+      onmousedown="send('F')"
+      onmouseup="send('S')"
+      ontouchstart="send('F')"
+      ontouchend="send('S')">
+
+      ↑
+
+    </button>
+
+    <div></div>
+
+    <button
+      class="left"
+      onmousedown="send('L')"
+      onmouseup="send('S')"
+      ontouchstart="send('L')"
+      ontouchend="send('S')">
+
+      ←
+
+    </button>
+
+    <button
+      class="stop"
+      onclick="send('S')">
+
+      STOP
+
+    </button>
+
+    <button
+      class="right"
+      onmousedown="send('R')"
+      onmouseup="send('S')"
+      ontouchstart="send('R')"
+      ontouchend="send('S')">
+
+      →
+
+    </button>
+
+    <div></div>
+
+    <button
+      class="backward"
+      onmousedown="send('B')"
+      onmouseup="send('S')"
+      ontouchstart="send('B')"
+      ontouchend="send('S')">
+
+      ↓
+
+    </button>
+
+    <div></div>
+
+  </div>
+
+  <div class="status" id="status">
+
+    Connected
+
+  </div>
+
+</div>
+
+<script>
+
+const ESP32_IP = "192.168.4.1";
+
+// Send command to ESP32
+async function send(cmd){
+
+  document.getElementById("status")
+  .innerText = "Sending: " + cmd;
+
+  try{
+
+    await fetch(
+      `http://${ESP32_IP}/move?dir=${cmd}`
+    );
+
+    document.getElementById("status")
+    .innerText = "Connected";
+
+  }catch(error){
+
+    document.getElementById("status")
+    .innerText = "Disconnected";
+
+    console.log(error);
+  }
+}
+
+// Keyboard control
+document.addEventListener("keydown",(e)=>{
+
+  switch(e.key){
+
+    case "w":
+    case "ArrowUp":
+      send("F");
+      break;
+
+    case "s":
+    case "ArrowDown":
+      send("B");
+      break;
+
+    case "a":
+    case "ArrowLeft":
+      send("L");
+      break;
+
+    case "d":
+    case "ArrowRight":
+      send("R");
+      break;
+
+    case " ":
+      send("S");
+      break;
+  }
+});
+
+// Stop when release key
+document.addEventListener("keyup",()=>{
+
+  send("S");
+
+});
+
+</script>
+
+</body>
+</html>

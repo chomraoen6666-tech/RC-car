@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Cine Prime</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange:   #FF6B00;
+    --red:      #CC2200;
+    --darkred:  #6B0000;
+    --gold:     #FFD700;
+    --white:    #FFFFFF;
+    --glass:    rgba(255,255,255,0.12);
+    --glass-b:  rgba(255,255,255,0.22);
+    --inp-bg:   rgba(0,0,0,0.25);
+    --ease:     cubic-bezier(0.4,0,0.2,1);
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── Phone shell ── */
+  .phone {
+    width: 390px;
+    height: 844px;
+    border-radius: 48px;
+    overflow: hidden;
+    position: relative;
+    background: #111;
+    box-shadow:
+      0 0 0 2px #333,
+      0 0 0 4px #111,
+      0 40px 80px rgba(0,0,0,0.8),
+      0 0 120px rgba(255,80,0,0.15);
+  }
+
+  /* notch */
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 14px; left: 50%;
+    transform: translateX(-50%);
+    width: 120px; height: 34px;
+    background: #0a0a0a;
+    border-radius: 20px;
+    z-index: 100;
+  }
+
+  /* ── Screens ── */
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.42s var(--ease), opacity 0.42s var(--ease);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .screen.active {
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 10;
+  }
+  .screen.leaving {
+    transform: translateX(-60px);
+    opacity: 0;
+    z-index: 5;
+  }
+  .screen.leaving-back {
+    transform: translateX(100%);
+    opacity: 0;
+    z-index: 5;
+  }
+  .screen.entering-back {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+  }
+
+  /* ── Gradient backgrounds ── */
+  .bg-splash  { background: linear-gradient(155deg, #FF8C00 0%, #E03000 45%, #7A0000 100%); }
+  .bg-auth    { background: linear-gradient(155deg, #FF8C00 0%, #C02000 50%, #5A0000 100%); }
+  .bg-home    { background: linear-gradient(180deg, #0d0d0d 0%, #1a0500 100%); }
+
+  /* ── Status bar ── */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 52px 24px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    flex-shrink: 0;
+  }
+  .status-icons { display: flex; gap: 5px; align-items: center; font-size: 11px; }
+
+  /* ── Back button ── */
+  .back-btn {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 13px; font-weight: 600; color: #fff;
+    padding: 4px 20px 8px;
+    cursor: pointer; opacity: 0.9;
+    align-self: flex-start;
+    user-select: none;
+    transition: opacity .2s;
+  }
+  .back-btn:hover { opacity: 1; }
+
+  /* ── Logo ── */
+  .logo-icon {
+    width: 80px; height: 80px;
+    border-radius: 22px;
+    background: rgba(0,0,0,0.3);
+    border: 2px solid rgba(255,255,255,0.18);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 2px;
+  }
+  .logo-icon .lc { font-size: 30px; font-weight: 900; color: var(--orange); line-height: 1; }
+  .logo-icon .ln { font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.8); letter-spacing: 2px; }
+
+  .logo-icon-sm {
+    width: 46px; height: 46px;
+    border-radius: 13px;
+    background: rgba(0,0,0,0.3);
+    border: 1.5px solid rgba(255,255,255,0.18);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-icon-sm .lc { font-size: 18px; font-weight: 900; color: var(--orange); line-height: 1; }
+  .logo-icon-sm .ln { font-size: 6px; font-weight: 700; color: rgba(255,255,255,0.75); letter-spacing: 1.5px; }
+
+  /* ── Input & buttons ── */
+  .field {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    background: var(--inp-bg);
+    color: #fff;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: border-color .2s, background .2s;
+  }
+  .field::placeholder { color: rgba(255,255,255,0.45); }
+  .field:focus { border-color: rgba(255,150,50,0.7); background: rgba(0,0,0,0.35); }
+
+  .btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 12px;
+    border: none;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    transition: transform .15s, opacity .15s, box-shadow .2s;
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: linear-gradient(135deg, #FF5500, #CC2000);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(255,60,0,0.45);
+  }
+  .btn-primary:hover { box-shadow: 0 6px 28px rgba(255,60,0,0.6); }
+  .btn-ghost {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.35);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.06); }
+  .btn-subtle {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 13px;
+  }
+
+  /* ── Screen body wrapper ── */
+  .screen-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 24px 24px;
+    gap: 14px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .screen-body::-webkit-scrollbar { display: none; }
+
+  /* ── Hero image banner ── */
+  .hero-banner {
+    width: calc(100% + 48px);
+    margin-left: -24px;
+    height: 160px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #FF6B00 0%, #8B0000 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.35));
+  }
+
+  /* ── Sign-up question ── */
+  .signup-q { font-size: 16px; font-weight: 700; color: #fff; }
+
+  /* ── Row ── */
+  .row { display: flex; gap: 10px; }
+  .row .field { flex: 1; }
+
+  /* ── Checkbox row ── */
+  .check-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .check-box {
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    background: rgba(0,0,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background .2s, border-color .2s;
+    font-size: 11px; color: #fff;
+  }
+  .check-box.on { background: #FF4500; border-color: #FF4500; }
+  .check-label { font-size: 13px; color: rgba(255,255,255,0.85); }
+
+  /* ══════════════════════════════
+     SCREEN 1 – SPLASH
+  ══════════════════════════════ */
+  #s1 .splash-center {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 22px; padding-bottom: 40px;
+  }
+  .welcome-sub { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.7); letter-spacing: 2px; text-transform: uppercase; }
+  .welcome-title { font-size: 28px; font-weight: 900; color: var(--gold); letter-spacing: 1px; text-align: center; line-height: 1.15; text-shadow: 0 2px 16px rgba(0,0,0,0.4); }
+  .splash-tagline { font-size: 12px; color: rgba(255,255,255,0.5); text-align: center; }
+
+  /* splash ring animation */
+  .splash-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,150,0,0.18);
+    animation: ring-pulse 3s ease-in-out infinite;
+  }
+  @keyframes ring-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.08); opacity: 0.15; }
+  }
+
+  /* ══════════════════════════════
+     SCREEN 7 – HOME
+  ══════════════════════════════ */
+  .home-top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 52px 22px 14px;
+    flex-shrink: 0;
+  }
+  .home-greeting { font-size: 12px; color: rgba(255,255,255,0.5); font-weight: 500; }
+  .home-name { font-size: 18px; font-weight: 700; color: #fff; }
+  .notif-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; cursor: pointer;
+  }
+
+  .home-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0 22px 90px; }
+  .home-scroll::-webkit-scrollbar { display: none; }
+
+  .section-title {
+    font-size: 15px; font-weight: 700; color: #fff;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; margin-top: 20px;
+  }
+  .section-title span { font-size: 12px; font-weight: 500; color: var(--orange); cursor: pointer; }
+
+  /* featured film card */
+  .featured-card {
+    width: 100%;
+    height: 200px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .featured-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+    transition: transform .3s;
+  }
+  .featured-card:hover .featured-bg { transform: scale(1.04); }
+  .featured-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 60%, transparent);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 16px;
+  }
+  .feat-badge {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    background: var(--orange); color: #fff;
+    padding: 3px 9px; border-radius: 6px; margin-bottom: 6px; width: fit-content;
+    letter-spacing: 0.5px;
+  }
+  .feat-title { font-size: 18px; font-weight: 800; color: #fff; }
+  .feat-meta { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 3px; }
+  .feat-stars { color: var(--gold); font-size: 11px; }
+
+  /* movie row scroll */
+  .movies-row {
+    display: flex; gap: 12px;
+    overflow-x: auto; padding-bottom: 6px;
+    margin: 0 -22px; padding-left: 22px; padding-right: 22px;
+  }
+  .movies-row::-webkit-scrollbar { display: none; }
+
+  .movie-card {
+    flex-shrink: 0;
+    width: 120px; border-radius: 14px; overflow: hidden;
+    cursor: pointer; position: relative;
+    transition: transform .2s;
+  }
+  .movie-card:hover { transform: scale(1.04); }
+  .movie-poster {
+    width: 120px; height: 168px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; border-radius: 14px;
+  }
+  .movie-title { font-size: 12px; font-weight: 600; color: #fff; margin-top: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .movie-rating { font-size: 11px; color: var(--gold); }
+
+  /* categories */
+  .cats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .cat-pill {
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .cat-pill.active { background: var(--orange); color: #fff; }
+  .cat-pill:not(.active) { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.1); }
+
+  /* bottom nav */
+  .bottom-nav {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 72px; padding: 0 10px 10px;
+    background: rgba(10,5,0,0.92);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: space-around;
+    z-index: 50;
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    flex: 1; cursor: pointer; padding: 6px 0; border-radius: 10px;
+    transition: background .2s;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.05); }
+  .nav-item .ni { font-size: 22px; }
+  .nav-item .nl { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.4); }
+  .nav-item.on .nl { color: var(--orange); }
+
+  /* ── Search bar ── */
+  .search-wrap {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 10px 14px;
+    margin-bottom: 4px;
+  }
+  .search-icon { font-size: 16px; opacity: 0.5; }
+  .search-wrap input {
+    background: none; border: none; outline: none;
+    color: #fff; font-size: 13px; font-family: 'Poppins',sans-serif; flex: 1;
+  }
+  .search-wrap input::placeholder { color: rgba(255,255,255,0.35); }
+
+  /* ── Page dots (splash) ── */
+  .splash-dots { display: flex; gap: 6px; justify-content: center; padding-bottom: 30px; }
+  .sdot { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.3); transition: all .3s; }
+  .sdot.on { width: 18px; background: #fff; }
+
+  /* ── Responsive ── */
+  @media (max-height: 860px) {
+    .phone { height: 100vh; border-radius: 0; }
+    html, body { align-items: stretch; }
+  }
+  @media (max-width: 420px) {
+    .phone { width: 100vw; border-radius: 0; }
+    html, body { align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- ══ SCREEN 1: SPLASH ══ -->
+  <div class="screen bg-splash active" id="s1">
+    <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+      <div class="splash-ring" style="width:280px;height:280px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:0s"></div>
+      <div class="splash-ring" style="width:380px;height:380px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:.6s"></div>
+      <div class="splash-ring" style="width:480px;height:480px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:1.2s"></div>
+    </div>
+    <div class="status-bar"><span>Smart</span><div class="status-icons"><span>▲▲▲</span><span>▾▾</span><span>▮▮▮</span></div></div>
+    <div class="splash-center">
+      <div class="logo-icon">
+        <div class="lc">C</div>
+        <div class="ln">INEPRIME</div>
+      </div>
+      <div style="text-align:center">
+        <div class="welcome-sub">Welcome to</div>
+        <div class="welcome-title">CINE PRIME !</div>
+        <div class="splash-tagline" style="margin-top:8px">Your ultimate movie companion</div>
+      </div>
+      <button class="btn btn-primary" style="width:220px;margin-top:10px" onclick="goTo('s2')">Get Started</button>
+    </div>
+    <div class="splash-dots">
+      <div class="sdot on"></div><div class="sdot"></div><div class="sdot"></div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 2: LOGIN ══ -->
+  <div class="screen bg-auth" id="s2">
+    <div class="status-bar"><span>Smart</span><div class="status-icons"><span>▲▲▲</span><span>▾▾</span><span>▮▮▮</span></div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;padding:10px 24px 0;gap:8px">
+      <div class="logo-icon-sm"><div class="lc">C</div><div class="ln">PRIME</div></div>
+      <div style="font-size:20px;font-weight:800;color:#fff">Let's Start</div>
+    </div>
+    <div class="screen-body" style="padding-top:18px">
+      <input class="field" type="text" placeholder="Email or mobile" id="li-user" />
+      <input class="field" type="password" placeholder="Password" id="li-pass" />
+      <button class="btn btn-primary" onclick="goTo('s7')">Log In</button>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="flex:1;height:1px;background:rgba(255,255,255,0.15)"></div>
+        <span style="font-size:11px;color:rgba(255,255,255,0.4)">or</span>
+        <div style="flex:1;height:1px;background:rgba(255,255,255,0.15)"></div>
+      </div>
+      <button class="btn btn-ghost" onclick="goTo('s3')">Create an account</button>
+      <div style="text-align:center;font-size:12px;color:rgba(255,255,255,0.45);margin-top:4px">Forgot your password?</div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 3: SIGNUP – NAME ══ -->
+  <div class="screen bg-auth" id="s3">
+    <div class="status-bar"><span>Smart</span><div class="status-icons"><span>▲▲▲</span><span>▾▾</span><span>▮▮▮</span></div></div>
+    <div class="back-btn" onclick="goTo('s2')">‹ Back</div>
+    <div class="hero-banner">🍿🎬<span style="font-size:36px">🎭</span></div>
+    <div class="screen-body" style="padding-top:18px">
+      <div class="signup-q">What's your name?</div>
+      <div class="row">
+        <input class="field" type="text" placeholder="First Name" />
+        <input class="field" type="text" placeholder="Last Name" />
+      </div>
+      <button class="btn btn-primary" onclick="goTo('s4')">Next</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 4: SIGNUP – MOBILE ══ -->
+  <div class="screen bg-auth" id="s4">
+    <div class="status-bar"><span>Smart</span><div class="status-icons"><span>▲▲▲</span><span>▾▾</span><span>▮▮▮</span></div></div>
+    <div class="back-btn" onclick="goTo('s3')">‹ Back</div>
+    <div class="hero-banner">🎥<span style="font-size:36px">📱</span>🍿</div>
+    <div class="screen-body" style="padding-top:18px">
+      <div class="signup-q">What's your mobile number?</div>
+      <input class="field" type="tel" placeholder="Mobile number" />
+      <button class="btn btn-primary" onclick="goTo('s5')">Next</button>
+      <button class="btn btn-subtle" onclick="goTo('s5')">Sign up with email</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 5: SIGNUP – EMAIL ══ -->
+  <div class="screen bg-auth" id="s5">
+    <div class="status-bar"><span>Smart</span><div class="status-icons"><span>▲▲▲</span><span>▾▾</span><span>▮▮▮</span></div></div>
+    <div class="back-btn" onclick="goTo('s4')">‹ Back</div>
+    <div class="hero-banner">📧<span style="font-size:36px">🎞️</span>✉️</div>
+    <div class="screen-body" style="padding-top:18px">
+      <div class="signup-q">What's your email?</div>
+      <input class="field" type="email" placeholder="email" />
+      <button class="btn btn-primary" onclick="goTo('s6')">Next</button>
+      <button class="btn btn-subtle" onclick="goTo('s4')">Sign up with mobile number</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 6: SIGNUP – PASSWORD ══ -->
+  <div class="screen bg-auth" id="s6">
+    <div class="status-bar"><span>Smart</span><div class="status-icons"><span>▲▲▲</span><span>▾▾</span><span>▮▮▮</span></div></div>
+    <div class="back-btn" onclick="goTo('s5')">‹ Back</div>
+    <div class="hero-banner">🔐<span style="font-size:36px">🎬</span>🎟️</div>
+    <div class="screen-body" style="padding-top:18px">
+      <div class="signup-q">Create a password</div>
+      <input class="field" type="password" placeholder="password" />
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box on">✓</div>
+        <div class="check-label">Remember login</div>
+      </div>
+      <button class="btn btn-primary" onclick="goTo('s7')">Next</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 7: HOME ══ -->
+  <div class="screen bg-home" id="s7">
+
+    <!-- top bar -->
+    <div class="home-top">
+      <div>
+        <div class="home-greeting">Good Evening 👋</div>
+        <div class="home-name">Movie Night?</div>
+      </div>
+      <div class="notif-btn">🔔</div>
+    </div>
+
+    <!-- scrollable content -->
+    <div class="home-scroll">
+
+      <!-- search -->
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search movies, shows..." />
+      </div>
+
+      <!-- categories -->
+      <div class="section-title" style="margin-top:16px">Categories</div>
+      <div class="cats">
+        <div class="cat-pill active">All</div>
+        <div class="cat-pill">Action</div>
+        <div class="cat-pill">Drama</div>
+        <div class="cat-pill">Comedy</div>
+        <div class="cat-pill">Sci-Fi</div>
+        <div class="cat-pill">Horror</div>
+      </div>
+
+      <!-- featured -->
+      <div class="section-title">Featured <span>See all</span></div>
+      <div class="featured-card">
+        <div class="featured-bg" style="background:linear-gradient(135deg,#1a0533,#3d0c6e)">🚀</div>
+        <div class="featured-overlay">
+          <div class="feat-badge">NOW SHOWING</div>
+          <div class="feat-title">Stellar Odyssey</div>
+          <div class="feat-meta"><span class="feat-stars">★★★★☆</span> &nbsp;2h 18m &nbsp;·&nbsp; Sci-Fi &nbsp;·&nbsp; 2025</div>
+        </div>
+      </div>
+
+      <!-- now showing row -->
+      <div class="section-title">Now Showing <span>See all</span></div>
+      <div class="movies-row">
+        <div class="movie-card">
+          <div class="movie-poster" style="background:linear-gradient(135deg,#1a3a1a,#0d5c0d)">🦁</div>
+          <div class="movie-title">Wild Kingdom</div>
+          <div class="movie-rating">★★★★☆</div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster" style="background:linear-gradient(135deg,#3a1a1a,#8B0000)">🔥</div>
+          <div class="movie-title">Inferno Rising</div>
+          <div class="movie-rating">★★★★★</div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster" style="background:linear-gradient(135deg,#1a1a3a,#00004d)">🌊</div>
+          <div class="movie-title">Deep Blue</div>
+          <div class="movie-rating">★★★☆☆</div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster" style="background:linear-gradient(135deg,#2a2a0a,#5c5c00)">⚡</div>
+          <div class="movie-title">Thunder Code</div>
+          <div class="movie-rating">★★★★☆</div>
+        </div>
+      </div>
+
+      <!-- coming soon row -->
+      <div class="section-title">Coming Soon <span>See all</span></div>
+      <div class="movies-row">
+        <div class="movie-card">
+          <div class="movie-poster" style="background:linear-gradient(135deg,#3a0a3a,#700070)">🤖</div>
+          <div class="movie-title">AI Uprising</div>
+          <div class="movie-rating">★★★★☆</div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster" style="background:linear-gradient(135deg,#0a2a3a,#005c8a)">🏔️</div>
+          <div class="movie-title">The Summit</div>
+          <div class="movie-rating">★★★☆☆</div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster" style="background:linear-gradient(135deg,#2a1a0a,#8a4a00)">🌅</div>
+          <div class="movie-title">Last Horizon</div>
+          <div class="movie-rating">★★★★★</div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster" style="background:linear-gradient(135deg,#1a2a1a,#2d5c2d)">👻</div>
+          <div class="movie-title">Ghost Manor</div>
+          <div class="movie-rating">★★★★☆</div>
+        </div>
+      </div>
+
+    </div><!-- end home-scroll -->
+
+    <!-- bottom nav -->
+    <div class="bottom-nav">
+      <div class="nav-item on">
+        <div class="ni">🏠</div>
+        <div class="nl" style="color:var(--orange)">Home</div>
+      </div>
+      <div class="nav-item">
+        <div class="ni">🔍</div>
+        <div class="nl">Search</div>
+      </div>
+      <div class="nav-item">
+        <div class="ni" style="font-size:26px;background:var(--orange);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-8px">▶</div>
+        <div class="nl">Watch</div>
+      </div>
+      <div class="nav-item">
+        <div class="ni">❤️</div>
+        <div class="nl">Saved</div>
+      </div>
+      <div class="nav-item">
+        <div class="ni">👤</div>
+        <div class="nl">Profile</div>
+      </div>
+    </div>
+
+  </div><!-- end s7 -->
+
+</div><!-- end phone -->
+
+<script>
+  let current = 's1';
+
+  function goTo(target) {
+    if (target === current) return;
+    const screens = document.querySelectorAll('.screen');
+    const isBack = isBackNav(current, target);
+
+    // outgoing
+    const outEl = document.getElementById(current);
+    outEl.classList.remove('active');
+    outEl.classList.add(isBack ? 'leaving-back' : 'leaving');
+    setTimeout(() => {
+      outEl.classList.remove('leaving', 'leaving-back');
+    }, 450);
+
+    // incoming
+    const inEl = document.getElementById(target);
+    if (isBack) {
+      inEl.style.transition = 'none';
+      inEl.style.transform = 'translateX(-100%)';
+      inEl.style.opacity = '0';
+      inEl.offsetHeight; // force reflow
+      inEl.style.transition = '';
+    }
+    inEl.classList.add('active');
+
+    current = target;
+  }
+
+  const order = ['s1','s2','s3','s4','s5','s6','s7'];
+  function isBackNav(from, to) {
+    return order.indexOf(to) < order.indexOf(from);
+  }
+
+  function toggleCheck(row) {
+    row.querySelector('.check-box').classList.toggle('on');
+    const box = row.querySelector('.check-box');
+    box.textContent = box.classList.contains('on') ? '✓' : '';
+  }
+
+  // category pill toggle
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // nav item toggle
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('on'));
+      item.classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>
